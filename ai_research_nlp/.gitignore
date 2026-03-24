@@ -1,0 +1,19 @@
+# Python virtual environment
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Data - Keep the structure, ignore the heavy files
+data/raw/
+data/embeddings/arxiv_cs.index
+data/embeddings/metadata.json
+
+# If your processed file is >100MB, ignore it too
+data/processed/cs_papers_100k.jsonl
+
+# Mac specific
+.DS_Store
+
+# Weights/Cache
+.cache/

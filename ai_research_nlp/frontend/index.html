@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Omniscience AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="https://cdn.plot.ly/plotly-2.30.0.min.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="/">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__text">
+            <span class="brand__name">Omniscience</span>
+            <span class="brand__ai">AI</span>
+          </span>
+        </a>
+      </div>
+    </header>
+
+    <main class="main-wrap">
+      <section class="hero" aria-labelledby="hero-title">
+        <h1 id="hero-title" class="hero__title"><span class="hero__title-accent">Research</span> topic</h1>
+        <p class="hero__lead">Enter a topic, set how many items to include, then run.</p>
+
+        <div class="search-card">
+          <label class="field-label" for="queryInput">Topic</label>
+          <div class="search-card__row">
+            <input
+              id="queryInput"
+              class="input input--lg"
+              type="search"
+              autocomplete="off"
+              placeholder="What would you like to explore?"
+            />
+            <button id="runBtn" type="button" class="btn btn--primary">Run</button>
+          </div>
+          <div class="search-card__meta">
+            <div class="topk">
+              <label class="field-label field-label--inline" for="topK">Items to retrieve</label>
+              <div class="topk__control">
+                <input id="topK" type="range" min="3" max="10" step="1" value="5" />
+                <span id="topKVal" class="topk__value">5</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="content-grid">
+        <aside class="side-panel" aria-label="Recent">
+          <div class="panel-block">
+            <h2 class="panel-heading">Recent</h2>
+            <p class="panel-hint">Open a previous topic.</p>
+            <div id="historyList" class="history-list"></div>
+          </div>
+        </aside>
+
+        <div class="primary-column">
+          <div id="status" class="banner banner--progress hidden" role="status">
+            <div class="spinner" aria-hidden="true"></div>
+            <div id="statusText">Processing…</div>
+          </div>
+
+          <div id="errorBox" class="banner banner--error hidden" role="alert"></div>
+
+          <section id="results" class="results hidden" aria-live="polite">
+            <header class="results__header">
+              <h2 class="results__title">Results</h2>
+            </header>
+
+            <div class="metric-strip">
+              <article class="metric-tile">
+                <span class="metric-tile__label">Faithfulness</span>
+                <span id="faithVal" class="metric-tile__value">0%</span>
+              </article>
+              <article class="metric-tile">
+                <span class="metric-tile__label">Relevance</span>
+                <span id="relevanceVal" class="metric-tile__value">0%</span>
+              </article>
+              <article class="metric-tile metric-tile--wide">
+                <span class="metric-tile__label">Notes</span>
+                <p id="auditReasoning" class="metric-tile__notes">—</p>
+              </article>
+            </div>
+
+            <section class="card card--chart">
+              <div class="card__head">
+                <h3 class="card__title">Semantic map</h3>
+              </div>
+              <div id="map" class="chart-host"></div>
+            </section>
+
+            <div class="split-cards">
+              <section class="card">
+                <div class="card__head">
+                  <h3 class="card__title">Summary</h3>
+                </div>
+                <div id="summaryText" class="prose"></div>
+              </section>
+              <section class="card card--soft">
+                <div class="card__head">
+                  <h3 class="card__title">Gaps</h3>
+                </div>
+                <div id="gapsText" class="prose"></div>
+              </section>
+            </div>
+
+            <section class="card">
+              <div class="card__head">
+                <h3 class="card__title">Sources</h3>
+              </div>
+              <div id="sources" class="sources"></div>
+            </section>
+          </section>
+
+          <section id="emptyState" class="empty-state">
+            <p class="empty-state__text">Run a topic to see scores, map, summary, gaps, and sources.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <span class="site-footer__brand">Omniscience <span class="site-footer__ai">AI</span></span>
+        <span class="site-footer__sep">·</span>
+        <span class="site-footer__copy">© <span id="year"></span></span>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+    <script src="/app.js"></script>
+  </body>
+</html>
